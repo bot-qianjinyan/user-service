@@ -167,6 +167,23 @@ python scripts/test_user_client.py
 python scripts/test_bill_client.py
 ```
 
+## API 契约（my-api-spec）
+
+HTTP 契约维护在独立仓库 [`my-api-spec`](../my-api-spec)，约定对齐 LiveRamp `api-specs`：
+
+- 权威 OpenAPI：[`specs-production/user-service/user-service.openapi.yaml`](../my-api-spec/specs-production/user-service/user-service.openapi.yaml)
+- draft 版本：[`specs-draft/user-service/`](../my-api-spec/specs-draft/user-service/)（`1.1.0-proposed`）
+
+改了本仓库的路由、请求/响应字段或错误码后，先导出 FastAPI 原始 OpenAPI，再对照 YAML 更新 `my-api-spec`：
+
+```bash
+cd /Users/jasqia/00D_PythonProject/my-user-service
+source .venv/bin/activate
+python /Users/jasqia/00D_PythonProject/my-api-spec/bin/export_user_service_openapi.py
+```
+
+导出文件在 `my-api-spec/generated/user-service.fastapi.openapi.json`（FastAPI 的 OpenAPI 3.1 原文）。对照后把变更同步到 `user-service.openapi.yaml`（仓库内权威契约是 OpenAPI 3.0.1，并含业务错误码）。
+
 ## 目录结构
 
 ```
